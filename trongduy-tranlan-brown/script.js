@@ -174,6 +174,42 @@ for (let day = 1; day <= 31; day++) {
   calendar.append(cell);
 }
 
+const VENUE_COORDS = '12.7226072,108.4438482';
+const VENUE_MAPS_URL = 'https://www.google.com/maps/place/A+Ho%C3%A0+V%C3%B9ng+E/@12.7226072,108.4438482,17z/data=!3m1!4b1!4m6!3m5!1s0x3171dd00703edc31:0x9dc5987c9e2d2508!8m2!3d12.7226072!4d108.4438482!16s%2Fg%2F11_19mwqq9?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D';
+
+document.querySelector('#add-calendar').addEventListener('click', () => {
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//VI','BEGIN:VEVENT','UID:trong-duy-tran-lan-20261227@local','DTSTART;TZID=Asia/Ho_Chi_Minh:20261227T110000','DTEND;TZID=Asia/Ho_Chi_Minh:20261227T140000','SUMMARY:Lễ cưới Trọng Duy & Trần Lan','LOCATION:A Hoà Vùng E - Tư gia nhà trai','END:VEVENT','END:VCALENDAR'];
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'lich-cuoi-trong-duy-tran-lan.ics'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const directionsBtn = document.querySelector('#directions-from-here');
+const mapStatus = document.querySelector('#map-status');
+if (directionsBtn) {
+  directionsBtn.addEventListener('click', () => {
+    const fallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${VENUE_COORDS}&travelmode=driving`;
+    if (!navigator.geolocation) {
+      window.open(VENUE_MAPS_URL, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (mapStatus) mapStatus.textContent = 'Đang lấy vị trí hiện tại của bạn...';
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const { latitude, longitude } = position.coords;
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${VENUE_COORDS}&travelmode=driving`;
+        if (mapStatus) mapStatus.textContent = 'Đã mở chỉ đường từ vị trí hiện tại trên Google Maps.';
+        window.open(dirUrl, '_blank', 'noopener,noreferrer');
+      },
+      () => {
+        if (mapStatus) mapStatus.textContent = 'Không thể lấy vị trí (hoặc chưa cấp quyền). Đang mở chỉ đường Google Maps...';
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  });
+}
+
 document.querySelector('#add-calendar').addEventListener('click', () => {
   const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//VI','BEGIN:VEVENT','UID:tran-lan-trong-duy-20261226@local','DTSTART;TZID=Asia/Ho_Chi_Minh:20261226T110000','DTEND;TZID=Asia/Ho_Chi_Minh:20261226T140000','SUMMARY:Lễ cưới Trần Lan & Trọng Duy','LOCATION:Tư gia nhà gái','END:VEVENT','END:VCALENDAR'];
   const url = URL.createObjectURL(new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'}));
