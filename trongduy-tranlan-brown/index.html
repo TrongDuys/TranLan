@@ -50,7 +50,30 @@
       <p class="countdown-label">Cùng đếm ngược</p><div class="countdown" id="countdown" aria-live="polite"><div><strong>--</strong><span>Ngày</span></div><div><strong>--</strong><span>Giờ</span></div><div><strong>--</strong><span>Phút</span></div><div><strong>--</strong><span>Giây</span></div></div>
       <div class="calendar" aria-label="Lịch tháng 12 năm 2026"><h3>Tháng 12 / 2026</h3><div class="calendar-grid" id="calendar-grid"></div></div><button id="add-calendar" class="calendar-link" type="button">Thêm vào lịch</button>
     </div></section>
-
+    <section class="map-section" aria-labelledby="map-heading">
+        <h2 id="map-heading">BẢN ĐỒ ĐỊA ĐIỂM</h2>
+        <p class="map-address">A Bầu Vùng E (12.7234918, 108.4446441)</p>
+        <div class="map-frame">
+          <iframe
+            title="Bản đồ A Bầu Vùng E"
+            src="https://www.google.com/maps?q=12.7234918,108.4446441&z=17&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="map-actions">
+          <button id="directions-from-here" class="map-button" type="button">Chỉ đường từ vị trí hiện tại</button>
+          <a
+            class="map-link"
+            href="https://www.google.com/maps/place/A+Ho%C3%A0+V%C3%B9ng+E/@12.7226072,108.4438482,17z/data=!3m1!4b1!4m6!3m5!1s0x3171dd00703edc31:0x9dc5987c9e2d2508!8m2!3d12.7226072!4d108.4438482!16s%2Fg%2F11_19mwqq9?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer">
+            Mở Google Maps
+          </a>
+        </div>
+        <p id="map-status" class="map-status" role="status" aria-live="polite"></p>
+      </section>
     <section class="venue-section" aria-labelledby="venue-heading"><img class="house house-venue" src="assets/house.webp" alt="" aria-hidden="true"><h2 id="venue-heading">TIỆC CƯỚI SẼ TỔ CHỨC TẠI</h2><p>Tư gia nhà gái</p></section>
     <section class="gift-section" aria-labelledby="gift-heading"><img class="house house-gift" src="assets/house.webp" alt="" aria-hidden="true"><h2 id="gift-heading">HỘP QUÀ MỪNG</h2><button id="open-gift" class="gift-button" type="button" aria-label="Mở hộp quà mừng"><span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✦</span><img class="gift-main" src="assets/gift.webp" alt=""><span class="gift-hint">Nhấn để mở</span></button></section>
     <footer class="invitation-footer"><p>Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!</p><span>♡ <a href="https://chungdoi.com/i/trongduy-tranlan" target="_blank" rel="noopener noreferrer">chungdoi.com</a></span></footer>
